@@ -1,0 +1,100 @@
+body {
+  background-color: pink;
+}
+
+.container {
+  display: flex;
+  height: 98vh;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+img {
+  width: 400px;
+  height: auto;
+}
+
+.text,
+.question {
+  font-size: 24px;
+}
+
+.yesButton {
+  padding: 4px 20px;
+  background-color: rgb(20, 57, 220);
+  color: white;
+  border-radius: 20px;
+  margin: 20px;
+  transition: all 0.2ms;
+}
+.noButton {
+  font-size: 24px;
+  padding: 4px 20px;
+  border-radius: 20px;
+}
+.yesButton:hover,
+.noButton:hover {
+  cursor: pointer;
+  scale: 1.1;
+}
+
+.hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: crimson;
+  transform: rotate(45deg);
+  animation: falling linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: crimson;
+  border-radius: 50%;
+}
+
+.heart::after {
+  top: -10px;
+  left: 0;
+}
+.heart::before {
+  top: 0;
+  left: -10px;
+}
+
+/* Falling animation */
+@keyframes falling {
+  from {
+    transform: translateY(-80vh) rotate(45deg);
+  }
+  to {
+    transform: translateY(100vh) rotate(45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    flex-direction: column;
+  }
+
+  img {
+    max-width: 300px;
+  }
+}
